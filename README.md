@@ -110,6 +110,32 @@ It is built for current x86_64 Linux distributions. See
 [AppImage packaging](packaging/appimage/README.md) for reproducible builds and
 compatibility details.
 
+### NixOS
+
+The repository is a flake. Run it without installing:
+
+```bash
+nix run github:linuxgamerlife/lgl-papercutter
+```
+
+To install it system-wide, add the flake as an input and use its overlay:
+
+```nix
+# flake.nix
+inputs.lgl-papercutter.url = "github:linuxgamerlife/lgl-papercutter";
+```
+
+```nix
+# configuration.nix
+nixpkgs.overlays = [ inputs.lgl-papercutter.overlays.default ];
+environment.systemPackages = [ pkgs.lgl-papercutter ];
+```
+
+Without an overlay, use the package directly:
+`inputs.lgl-papercutter.packages.${pkgs.system}.default`. ImageMagick and Exiv2
+are wrapped into the application's PATH, so no extra system packages are
+needed.
+
 The project can also be built directly from source.
 
 ---
